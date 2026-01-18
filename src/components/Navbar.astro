@@ -1,0 +1,29 @@
+---
+const links = [
+  { text: "About", href: "#about" },
+  { text: "Skills", href: "#skills" },
+  { text: "Achievements", href: "#achievements" },
+  { text: "Game", href: "#game" },
+];
+---
+
+<nav class="fixed top-0 w-full z-50 bg-dark-bg/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <div class="flex-shrink-0">
+                <a href="#home" class="text-xl font-bold tracking-tighter text-white hover:text-neon-pink transition-colors">
+                    K<span class="text-neon-purple">.</span>ARDISTA
+                </a>
+            </div>
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-8">
+                    {links.map(link => (
+                        <a href={link.href} class="text-gray-300 hover:text-white hover:bg-white/5 px-3 py-2 rounded-md text-sm font-medium transition-all">
+                            {link.text}
+                        </a>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>

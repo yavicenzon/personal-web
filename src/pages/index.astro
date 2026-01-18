@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import Navbar from '../components/Navbar.astro';
+import About from '../components/About.astro';
+import Skills from '../components/Skills.astro';
+import Achievements from '../components/Achievements.astro';
+import WhackABug from '../components/WhackABug.tsx';
+import AppWrapper from '../components/AppWrapper.tsx';
+import ViewModeSwitcher from '../components/ViewModeSwitcher.tsx';
+---
+
+<Layout title="Keandre Natha Ardista | Cyber Security Portfolio">
+    <AppWrapper client:only="react">
+        <Navbar />
+        
+        <!-- View Mode Switcher for Desktop/Mobile Toggle -->
+        <ViewModeSwitcher client:only="react" />
+
+        <main class="relative w-full overflow-x-hidden space-y-24 pb-24">
+            <Hero />
+            <About />
+            <Skills />
+            <Achievements />
+            
+            <section id="game" class="min-h-[50vh] flex flex-col justify-center items-center px-4 relative">
+                <!-- Background embellishment for game section -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-neon-purple/10 rounded-full blur-[100px] -z-10"></div>
+                
+                <h2 class="text-4xl font-bold mb-12 text-center">TAKE A BREAK</h2>
+                <WhackABug client:visible />
+            </section>
+
+            <footer class="text-center text-gray-500 text-sm pb-8">
+                <p>&copy; {new Date().getFullYear()} Keandre Natha Ardista. All safe & secure.</p>
+            </footer>
+        </main>
+    </AppWrapper>
+</Layout>

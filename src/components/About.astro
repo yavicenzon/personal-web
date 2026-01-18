@@ -1,0 +1,37 @@
+---
+---
+
+<section class="py-20 px-4 max-w-6xl mx-auto" id="about">
+  <!-- Container: Flex on Mobile, Grid on Desktop. 
+       Note: The global.css .force-mobile class will override md:grid to be flex-col if needed. -->
+  <div class="glass-card flex flex-col md:grid md:grid-cols-[1fr_1.5fr] gap-0 md:gap-8 overflow-hidden items-center">
+    
+    <!-- Image Section: Top on mobile -->
+    <div class="relative w-full h-80 md:h-full overflow-hidden group">
+      <div class="absolute inset-0 bg-neon-purple/20 mix-blend-overlay z-10 transition-opacity duration-500 group-hover:opacity-0"></div>
+      <img 
+        src="/keandre.jpg" 
+        alt="Keandre Natha Ardista" 
+        class="w-full h-full object-cover object-top filter grayscale-[30%] sepia-[20%] group-hover:grayscale-0 group-hover:sepia-0 transition-all duration-700"
+      />
+      <!-- Gradient overlay -->
+      <div class="absolute inset-0 bg-gradient-to-t from-dark-bg/90 to-transparent md:bg-gradient-to-r md:from-transparent md:to-dark-bg/90 z-20"></div>
+    </div>
+
+    <!-- Content Section: Bottom on mobile -->
+    <div class="p-6 md:p-12 relative z-30 w-full">
+      <h2 class="text-3xl font-bold mb-6 text-gradient inline-block">ABOUT ME</h2>
+      
+      <div class="prose prose-invert prose-base md:prose-lg max-w-none text-gray-300">
+        <p class="leading-relaxed">
+          A Computer and Network Engineering (TKJ) student with a strong interest in <span class="text-neon-purple font-semibold">network security</span> and <span class="text-neon-secondary font-semibold">cyber security</span>. 
+          Actively involved as a CTF (Capture The Flag) player to develop skills in system security analysis, networking, and Linux environments.
+        </p>
+        <p class="mt-4 leading-relaxed">
+          Experienced in network installation and management, including IT infrastructure and network cabling, as well as basic server and network device configuration. 
+          Possesses foundational skills in technical design and visualization using AutoCAD, SketchUp, and Enscape. Also active in the music field as a guitarist, demonstrating teamwork, discipline, and consistency.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

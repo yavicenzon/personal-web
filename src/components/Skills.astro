@@ -1,0 +1,61 @@
+---
+import { Terminal, Server, Network, PenTool, Users, Cpu } from 'lucide-react';
+
+const skillCategories = [
+  {
+    title: "Cyber Security & Networking",
+    icon: Terminal,
+    skills: ["Network Security", "CTF (Web/Network/Linux)", "Vulnerability Analysis", "Network Troubleshooting", "Subnetting", "LAN & WLAN Config"]
+  },
+  {
+    title: "System Administration",
+    icon: Server,
+    skills: ["Linux Server (Basic)", "DHCP & NAT", "Firewall Config", "VirtualBox/VMware", "Docker (Basic)"]
+  },
+  {
+    title: "IT Infrastructure",
+    icon: Network,
+    skills: ["Network Cabling (UTP)", "Installation & Testing", "Topology Planning", "Cisco Packet Tracer", "MikroTik"]
+  },
+  {
+    title: "Tools & Technologies",
+    icon: Cpu,
+    skills: ["Nmap", "Burp Suite", "Wireshark", "Metasploit", "Nikto", "Gobuster", "SQLMap", "Git"]
+  },
+  {
+    title: "Design",
+    icon: PenTool,
+    skills: ["AutoCAD", "SketchUp", "Enscape"]
+  },
+  {
+    title: "Soft Skills",
+    icon: Users,
+    skills: ["Problem Solving", "Teamwork", "Time Management", "Discipline"]
+  }
+];
+---
+
+<section class="py-20 px-4 max-w-6xl mx-auto" id="skills">
+    <!-- Changed Arsenal to Development -->
+  <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 md:mb-16"><span class="text-gradient">SKILLS & DEVELOPMENT</span></h2>
+
+  <!-- Grid layout improvements: explicit min-width handling and gap adjustments -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+    {skillCategories.map((category) => (
+      <div class="glass-card p-5 md:p-6 hover:border-neon-purple/50 transition-colors duration-300 flex flex-col h-full">
+        <div class="flex items-center gap-3 mb-4 text-neon-purple">
+          <category.icon className="w-6 h-6 flex-shrink-0" />
+          <h3 class="font-bold text-lg md:text-xl text-white leading-tight">{category.title}</h3>
+        </div>
+        <ul class="space-y-2 flex-grow">
+          {category.skills.map(skill => (
+            <li class="flex items-start gap-2 text-gray-400 text-sm hover:text-white transition-colors">
+              <span class="w-1.5 h-1.5 bg-neon-purple rounded-full mt-1.5 flex-shrink-0"></span>
+              <span class="leading-relaxed">{skill}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

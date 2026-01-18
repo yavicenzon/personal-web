@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-purple: #bf00ff;
+  --color-neon-secondary: #9900cc;
+  --color-dark-bg: #050505;
+  --font-sans: 'Outfit', sans-serif;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-neon-purple to-neon-secondary;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-lg border border-neon-purple/20 rounded-xl;
+  }
+}
+
+html,
+body {
+  @apply bg-dark-bg text-white overflow-x-hidden;
+  font-family: 'Outfit', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Custom Glitch Animation */
+@keyframes glitch {
+  0% {
+    transform: translate(0)
+  }
+
+  20% {
+    transform: translate(-2px, 2px)
+  }
+
+  40% {
+    transform: translate(-2px, -2px)
+  }
+
+  60% {
+    transform: translate(2px, 2px)
+  }
+
+  80% {
+    transform: translate(2px, -2px)
+  }
+
+  100% {
+    transform: translate(0)
+  }
+}
+
+.animate-glitch {
+  animation: glitch 2.5s infinite;
+}
+
+/* 
+  FORCE MOBILE OVERRIDES 
+  These enable the "Mobile Simulator" to work even on desktop viewports 
+*/
+html.force-mobile .md\:grid {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html.force-mobile .grid {
+  grid-template-columns: 1fr !important;
+}
+
+html.force-mobile .md\:grid-cols-\[1fr_1\.5fr\] {
+  grid-template-columns: 1fr !important;
+}
+
+/* Ensure About section stacks correctly in forced mobile */
+html.force-mobile #about .glass-card {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+html.force-mobile #about img {
+  height: 300px !important;
+  width: 100% !important;
+}
+
+/* Adjust text size for forced mobile */
+html.force-mobile h1 {
+  font-size: 3rem !important;
+  /* text-5xl approx */
+  line-height: 1;
+}
